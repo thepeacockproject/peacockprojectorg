@@ -25,7 +25,7 @@ export default {
     baseUrlIssueBanner: false,
     i18n: {
         defaultLocale: "en",
-        locales: ["en", "nl", "pt-BR", "zh"],
+        locales: ["en", "nl", "pt-BR", "zh", "zh-TW"],
         localeConfigs: {
             en: {
                 htmlLang: "en-US"
@@ -38,6 +38,9 @@ export default {
             },
             zh: {
                 htmlLang: "zh-CN"
+            },
+            "zh-TW": {
+                htmlLang: "zh-TW"
             }
         }
     },
@@ -177,6 +180,9 @@ export default {
                 sidebarPath: require.resolve("./sidebars.mjs"),
                 routeBasePath: "/wiki/",
                 editUrl: ({ locale, docPath }) => {
+                    if (locale === `zh`) {
+                        return `https://crowdin.com/project/peacock/zh-CN`
+                    }
                     if (locale !== `en`) {
                         return `https://crowdin.com/project/peacock/${locale}`
                     }
@@ -193,6 +199,9 @@ export default {
                 routeBasePath: "/plugins/",
                 path: "plugin-dev",
                 editUrl: ({ locale, docPath }) => {
+                    if (locale === `zh`) {
+                        return `https://crowdin.com/project/peacock/zh-CN`
+                    }
                     if (locale !== `en`) {
                         return `https://crowdin.com/project/peacock/${locale}`
                     }
